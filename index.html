@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarosław Małysza | IT Project Manager and Lecturer</title>
+<style>
+:root{--bg:#0a1230;--card:#111c42;--line:#26366b;--text:#eef2ff;--muted:#a9b6dc;--blue:#4a74ff;--gold:#f2b84b;--red:#e0605a;--chip:#0c1738;--page:radial-gradient(900px 520px at 90% -5%,rgba(74,116,255,.30),transparent 60%),radial-gradient(700px 520px at -5% 45%,rgba(242,184,75,.10),transparent 60%),radial-gradient(800px 520px at 60% 105%,rgba(224,96,90,.10),transparent 60%)}
+:root[data-theme="light"]{--bg:#fbf6ea;--card:#ffffff;--line:#e5dcc4;--text:#11204f;--muted:#5a6488;--blue:#1d4ed8;--gold:#b87800;--red:#b63a35;--chip:#f6efdc;--page:linear-gradient(165deg,#e3ecff 0%,#fbf6ea 45%,#fbe9c2 100%),radial-gradient(900px 600px at 92% -5%,rgba(29,78,216,.22),transparent 60%),radial-gradient(700px 600px at -5% 55%,rgba(242,184,75,.30),transparent 60%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;background-color:var(--bg);color:var(--text);line-height:1.6;transition:background .25s,color .25s;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--page)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:28px 28px;opacity:.35;pointer-events:none}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{display:flex;gap:24px;padding:12px 24px;flex-wrap:wrap;align-items:center}
+nav a.link{color:var(--muted);font-size:.95rem}
+nav a.link:hover{color:var(--gold)}
+.switch{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.switch button{cursor:pointer;border:0;background:transparent;color:var(--muted);padding:6px 16px;font-size:.88rem;font-family:inherit}
+.switch button.on{background:linear-gradient(135deg,var(--blue),var(--gold));color:#fff}
+header{padding:84px 0 64px;position:relative}
+.hero{display:flex;gap:44px;align-items:center;flex-wrap:wrap}
+.photo{width:220px;height:220px;border-radius:50%;overflow:hidden;border:4px solid var(--gold);background:#0a1a6b;flex-shrink:0;box-shadow:0 0 0 10px rgba(242,184,75,.18),0 0 0 11px var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+h1{font-size:2.8rem;line-height:1.15}
+.titles{color:var(--gold);font-size:1.3rem;margin:10px 0 16px;font-weight:600}
+.lead{color:var(--muted);font-size:1.15rem;max-width:600px}
+.btn{display:inline-block;margin-top:24px;padding:11px 24px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--gold));color:#fff;font-weight:600}
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin-bottom:28px}
+h2::after{content:"";display:block;width:56px;height:4px;margin-top:8px;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:2px}
+h3.sub{font-size:1.2rem;color:var(--gold);margin:36px 0 14px}
+.about p{font-size:1.1rem;margin-bottom:14px;max-width:820px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:32px}
+.stat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:18px}
+.stat b{display:block;font-size:1.9rem;color:var(--gold)}
+.stat i{font-style:normal;color:var(--muted);font-size:.92rem}
+.company{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:24px;margin-bottom:24px}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.company h3{font-size:1.3rem;color:var(--blue);margin-bottom:2px}
+.company .dates{color:var(--muted);font-size:.9rem}
+.logo{height:72px;max-width:225px;object-fit:contain;flex-shrink:0;background:#fff;border-radius:10px;padding:6px}
+.mono{width:72px;height:72px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.65rem;color:#fff;background:linear-gradient(135deg,var(--blue),var(--gold))}
+.roles{border-left:2px solid var(--line);padding-left:22px}
+.role{position:relative;margin-bottom:22px}
+.role:last-child{margin-bottom:0}
+.role::before{content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--red);border:3px solid var(--card)}
+.role h4{font-size:1.05rem}
+.role .when{color:var(--muted);font-size:.88rem;margin-bottom:4px}
+.role p{color:var(--muted);font-size:.93rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags b{font-weight:400;padding:6px 14px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:.9rem}
+.cols{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.col{flex:1 1 300px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{font-size:1.05rem;margin-bottom:10px;color:var(--text)}
+.card p{color:var(--muted);font-size:.93rem}
+.rows{list-style:none}
+.rows li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.rows li:last-child{border-bottom:none}
+.rows em{font-style:normal;color:var(--red);white-space:nowrap;font-size:.88rem;text-align:right}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.9rem}
+@media(max-width:600px){h1{font-size:2.1rem}.hero{justify-content:center;text-align:center}.logo{height:56px}.mono{width:56px;height:56px;font-size:1.3rem}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<a class="link" href="#about">About</a>
+<a class="link" href="#experience">Experience</a>
+<a class="link" href="#training">Training</a>
+<a class="link" href="#strengths">Strengths</a>
+<a class="link" href="#contact">Contact</a>
+<div class="switch">
+<button type="button" id="btnLight">Light</button>
+<button type="button" id="btnDark">Dark</button>
+</div>
+</div></nav>
+
+<header><div class="wrap hero">
+<div class="photo"><img src="photo.jpg" alt="Jarosław Małysza"></div>
+<div>
+<h1>Jarosław Tadeusz Małysza</h1>
+<div class="titles">IT Professional · Project Manager · Lecturer</div>
+<p class="lead">I run IT projects and teams, and I teach IT and data presentation at university. Over 16 years I have moved from the helpdesk to portfolio management, and I like the point where technology, people and a deadline meet.</p>
+<a class="btn" href="https://linkedin.com/in/jarekmalysza/">Connect on LinkedIn</a>
+</div>
+</div></header>
+
+<section id="about"><div class="wrap about">
+<h2>About</h2>
+<p>I am an IT professional with over 16 years of experience, and a project manager who likes to combine technical and management skills with creative, practical ideas. My goal is always the same: deliver the project within the agreed timeframe, budget and scope.</p>
+<p>Today I manage an IT project portfolio at Kozminski University, lead IT outsourcing at Senetic and Euvic Group, and work as a consultant on Abbott inventory management solutions. I also lecture on Information Technology, Computer Science and Data Presentation and Processing, and run my own IT consultancy.</p>
+<div class="stats">
+<div class="stat"><b>16+</b><i>years in IT</i></div>
+<div class="stat"><b>8+</b><i>years of lecturing</i></div>
+<div class="stat"><b>30+</b><i>courses and certifications</i></div>
+<div class="stat"><b>4</b><i>languages</i></div>
+</div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+
+<div class="company">
+<div class="chead">
+<div><h3>Kozminski University</h3><div class="dates">2011 – present</div></div>
+<img class="logo" src="kozminski.jpg" alt="" onerror="this.style.display='none'">
+</div>
+<div class="roles">
+<div class="role"><h4>IT Project Portfolio Manager</h4><div class="when">2025 – present</div>
+<p>Managing maintenance and implementation projects in IT, in line with schedule, scope, methodology, quality and customer requirements. Leading a remote team of developers in SCRUM, with risk and change management, root cause analysis, budget monitoring, reporting, supervision of formal project aspects and product ownership.</p></div>
+<div class="role"><h4>Lecturer</h4><div class="when">2018 – present</div>
+<p>Courses in Information Technology, Computer Science, and Data Presentation and Processing.</p>
+<div class="tags"><b>Information Technology</b><b>Computer Science</b><b>Data Presentation and Processing</b></div></div>
+<div class="role"><h4>IT Specialist</h4><div class="when">2015 – 2018</div></div>
+<div class="role"><h4>IT Customer Service Specialist</h4><div class="when">2011 – 2015</div></div>
+</div>
+</div>
+
+<div class="company">
+<div class="chead">
+<div><h3>Senetic S.A. / Euvic Group</h3><div class="dates">2018 – present</div></div>
+<img class="logo" src="senetic.jpg" alt="" onerror="this.style.display='none'">
+</div>
+<div class="roles">
+<div class="role"><h4>IT Outsourcing Manager</h4><div class="when">2025 – present</div>
+<p>Managing and supervising outsourcing services, transferring knowledge and skills, running training for internal teams and external clients, and managing the project portfolio. Strategic cooperation with key clients, developing IT policies and procedures, and monitoring IT security.</p></div>
+<div class="role"><h4>IMS Solutions Consultant, Abbott Laboratories Program</h4><div class="when">2024 – present</div>
+<p>External consultant for deployment, configuration, customer enablement and project coordination of Abbott AlinIQ Inventory Management System solutions. Supporting healthcare organizations through system implementations, RFID projects, training, operational optimization and technical consulting.</p></div>
+<div class="role"><h4>IT Project Manager</h4><div class="when">2021 – 2024</div></div>
+<div class="role"><h4>IT Project Specialist</h4><div class="when">2018 – 2021</div></div>
+</div>
+</div>
+
+<div class="company">
+<div class="chead">
+<div><h3>Jarosław Małysza IT</h3><div class="dates">2019 – present</div></div>
+<div class="mono">JM</div>
+</div>
+<div class="roles">
+<div class="role"><h4>Business Owner</h4><div class="when">2019 – present</div>
+<p>Entrepreneurship, sole proprietorship, consultancy, IT equipment management, and information and computer technology services.</p></div>
+</div>
+</div>
+
+</div></section>
+
+<section id="training"><div class="wrap">
+<h2>Courses and training</h2>
+<div class="cols">
+
+<div class="col">
+
+<div class="card"><h3>Project management and Jira</h3><ul class="rows">
+<li>Project Management Professional Exam Prep<em>07.06.2024</em></li>
+<li>Jira Service Project Administrator<em>03.10.2023</em></li>
+<li>Managing Jira Service Projects<em>22.09.2023</em></li>
+<li>Jira Service Management Fundamentals<em>12.09.2023</em></li>
+<li>ACP-620 Managing Jira Projects for Cloud<em>29.06.2023</em></li>
+<li>Managing Jira Projects<em>03.06.2023</em></li>
+<li>Jira Essentials with Agile Mindset<em>19.03.2023</em></li>
+<li>ITIL 4 Foundation<em>21.09.2021</em></li>
+<li>Project Management Academy, Kozminski University<em>14.03.2018</em></li>
+<li>Requirements analysis and IT project management<em>17.02.2013</em></li>
+</ul></div>
+
+<div class="card"><h3>Databases</h3><ul class="rows">
+<li>MS-20761 Querying Data With Transact-SQL<em>13.07.2018</em></li>
+<li>MS-20462 Administering Microsoft SQL Server Databases<em>04.12.2015</em></li>
+</ul></div>
+
+<div class="card"><h3>Network security</h3><ul class="rows">
+<li>FortiGate, advanced device configuration<em>11.08.2016</em></li>
+<li>FortiAnalyzer Device Administration<em>25.07.2016</em></li>
+<li>FortiGate, comprehensive computer network security<em>30.06.2016</em></li>
+</ul></div>
+
+</div>
+
+<div class="col">
+
+<div class="card"><h3>AI and leadership</h3><ul class="rows">
+<li>Umiejętności Jutra AI 3.0, Use of AI in Business Development<em>21.06.2026</em></li>
+<li>Ready for Tomorrow, AI for Today<em>26.03.2026</em></li>
+<li>Effective communication of the manager in difficult situations<em>16.10.2025</em></li>
+<li>Motivation and self-motivation for managers<em>18.09.2025</em></li>
+<li>From Strategy to Execution, Scaling Up for Leaders<em>14.06.2025</em></li>
+<li>Effective communication with elements of non-violent communication<em>28.05.2025</em></li>
+</ul></div>
+
+<div class="card"><h3>Cloud, servers and virtualization</h3><ul class="rows">
+<li>MS-20347 Enabling and Managing Office 365<em>30.03.2018</em></li>
+<li>MS-20246 Monitoring and Operating a Private Cloud<em>24.06.2016</em></li>
+<li>MS-20409 Server Virtualization with Windows Server Hyper-V and System Center<em>30.10.2015</em></li>
+<li>MS-20411 Administering Windows Server 2012<em>31.10.2014</em></li>
+</ul></div>
+
+<div class="card"><h3>Desktop and support</h3><ul class="rows">
+<li>MS-20687 Configuring Windows 8.1<em>23.05.2014</em></li>
+<li>MS-50331 Windows 7, Enterprise Desktop Support Technician<em>25.10.2013</em></li>
+<li>MS-6294 Planning and Managing Windows 7 Desktop Deployments<em>10.02.2012</em></li>
+<li>MS-6292 Installing and configuring Windows 7 Client<em>25.05.2011</em></li>
+<li>Professional service for a difficult customer<em>26.03.2014</em></li>
+<li>Work-Life-Balance, stress reduction and counteracting professional burnout<em>23.03.2017</em></li>
+</ul></div>
+
+</div>
+
+</div>
+</div></section>
+
+<section id="strengths"><div class="wrap">
+<h2>Strengths and working style</h2>
+
+<h3 class="sub">Gallup CliftonStrengths</h3>
+<div class="grid">
+<div class="card"><h3>Individualization</h3><p>Paying attention to the individual abilities of each person, noticing unique features and building relationships with team members on the basis of careful observation.</p></div>
+<div class="card"><h3>Includer</h3><p>Striving to build a group and noting the importance of all its members and their contributions.</p></div>
+<div class="card"><h3>Harmony</h3><p>Looking for areas of agreement instead of exacerbating existing conflicts, and modifying goals so that they are acceptable and achieved by everyone.</p></div>
+<div class="card"><h3>Adaptability</h3><p>Flexibility and the ability to adapt to the current situation and make decisions quickly, even in uncontrolled and non-standard situations, while maintaining efficiency.</p></div>
+<div class="card"><h3>Relator</h3><p>Winning the favor of other people, deepening existing relationships and building new ones with ease, by understanding people and their motives.</p></div>
+</div>
+
+<h3 class="sub">DISC</h3>
+<div class="grid">
+<div class="card"><h3>Red: Dominant</h3><p>Extrovert, task-oriented, energetic, decisive and results-driven. Supporting style: Yellow.</p></div>
+</div>
+
+<h3 class="sub">FRIS</h3>
+<div class="grid">
+<div class="card"><h3>Competitive Doer</h3><p>Focuses on facts and goals, quickly sets priorities, communicates directly, reacts to current needs and motivates others.</p></div>
+</div>
+
+</div></section>
+
+<section id="education"><div class="wrap">
+<h2>Education and languages</h2>
+<div class="grid">
+<div class="card"><h3>Education</h3><ul class="rows">
+<li>Kozminski University, Master of Science in Strategic Management (in English)<em>2017</em></li>
+<li>Kozminski University, Bachelor's degree in Administration<em>2011</em></li>
+<li>VIII High School of Wladyslaw IV in Warsaw<em>2007</em></li></ul></div>
+<div class="card"><h3>Languages</h3><ul class="rows">
+<li>Polish<em>Native</em></li><li>English<em>Professional</em></li><li>French<em>Beginner</em></li><li>Russian<em>Beginner</em></li></ul></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Contact</h2>
+<p>Based remotely and in Warsaw. The best way to reach me is LinkedIn.</p>
+<a class="btn" href="https://linkedin.com/in/jarekmalysza/">linkedin.com/in/jarekmalysza</a>
+</div></section>
+
+<footer>© 2026 Jarosław Tadeusz Małysza</footer>
+
+<script>
+(function(){
+var root=document.documentElement;
+var bl=document.getElementById('btnLight');
+var bd=document.getElementById('btnDark');
+var theme='dark';
+try{theme=localStorage.getItem('theme')||'dark';}catch(e){}
+function apply(t){
+theme=t;
+root.setAttribute('data-theme',t);
+bl.className=(t==='light')?'on':'';
+bd.className=(t==='dark')?'on':'';
+try{localStorage.setItem('theme',t);}catch(e){}
+}
+bl.addEventListener('click',function(){apply('light');});
+bd.addEventListener('click',function(){apply('dark');});
+apply(theme);
+})();
+</script>
+
+</body>
+</html>
